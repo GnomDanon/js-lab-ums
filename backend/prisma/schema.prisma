@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String    @id @default(uuid()) @db.Uuid
+  username     String    @unique
+  email        String    @unique
+  firstName    String
+  lastName     String
+  middleName   String?
+  phone        String?
+  passwordHash String?
+  createdAt    DateTime @default(now())
+  google       Google?
+  passkeys     Passkey[]
+  sessions     Session[]
+  actions      Action[]
+}
+
+model Google {
+  userId  String @id @db.Uuid
+  subject String @unique
+  email   String
+  user    User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Passkey {
+  id         String @id
+  userId     String @db.Uuid
+  name       String
+  publicKey  Bytes
+  counter    BigInt
+  transports String[]
+  createdAt  DateTime @default(now())
+  user       User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId])
+}
+
+model Session {
+  id           String @id @default(uuid()) @db.Uuid
+  userId       String @db.Uuid
+  refreshHash  String @unique
+  previousHash String? @unique
+  rotatedAt    DateTime?
+  createdAt    DateTime @default(now())
+  expiresAt    DateTime
+  remember     Boolean
+  user         User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+enum Purpose {
+  SIGNUP
+  RESET
+  GRANT
+  EMAIL
+  ENROLL
+  LOGIN
+  OAUTH
+  SET_PASSWORD
+}
+
+model Action {
+  id        String @id @default(uuid()) @db.Uuid
+  purpose   Purpose
+  userId    String? @db.Uuid
+  sessionId String? @db.Uuid
+  data      Json
+  attempts  Int @default(0)
+  expiresAt DateTime
+  user      User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId, purpose])
+  @@index([expiresAt])
+}

@@ -1,0 +1,87 @@
+* {
+	box-sizing: border-box;
+}
+
+:root {
+	--accent: #6040df;
+	--muted: #666b80;
+	--line: #e6e7ef;
+}
+
+body {
+	margin: 0;
+}
+
+h1,
+h2,
+h3,
+p,
+dd,
+dl {
+	margin: 0;
+}
+
+h1,
+h2,
+h3 {
+	font-weight: 800;
+	line-height: 1.22;
+	letter-spacing: -0.04em;
+}
+
+h1 {
+	font-size: clamp(30px, 3vw, 38px);
+}
+
+h2 {
+	font-size: 24px;
+}
+
+h3 {
+	font-size: 17px;
+	letter-spacing: -0.02em;
+}
+
+a {
+	color: var(--accent);
+	font-weight: 750;
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+p,
+small,
+dt {
+	color: var(--muted);
+}
+
+p {
+	line-height: 1.6;
+	font-size: 15px;
+}
+
+.logo,
+.top,
+.between,
+.back,
+.identity,
+.row,
+dt,
+.MuiDialogTitle-root {
+	display: flex;
+	align-items: center;
+}
+
+.logo {
+	gap: 10px;
+	font-size: 25px;
+	letter-spacing: -1px;
+	font-weight: 800;
+}
+
+.logo svg {
+	color: var(--accent);
+}

@@ -1,0 +1,75 @@
+form {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.field {
+	min-width: 0;
+}
+
+.field label {
+	display: block;
+	font-size: 14px;
+	font-weight: 750;
+	margin-bottom: 8px;
+}
+
+.field label span {
+	color: var(--accent);
+}
+
+.field small {
+	display: block;
+	margin-top: 6px;
+}
+
+.field .MuiOutlinedInput-input::placeholder {
+	opacity: 1;
+	color: #898da1;
+}
+
+.between,
+.top,
+.MuiDialogTitle-root {
+	justify-content: space-between;
+}
+
+form .MuiButton-contained {
+	min-height: 50px;
+}
+
+.other,
+.grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px;
+}
+
+.code input {
+	font-size: 25px;
+	letter-spacing: 0.55em;
+	text-align: center;
+	padding-left: 1em;
+	font-weight: 700;
+}
+
+.demo {
+	background: #f4f1ff;
+	padding: 14px 18px;
+	font-size: 14px;
+	border-radius: 12px;
+	color: #514582;
+}
+
+.MuiDialog-paper {
+	border-radius: 20px !important;
+}
+
+.MuiDialogTitle-root h2 {
+	font-size: 22px;
+}
+
+.MuiDialogContent-root form {
+	padding: 5px 0 3px;
+}

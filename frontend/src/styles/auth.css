@@ -1,0 +1,154 @@
+.split {
+	display: grid;
+	grid-template-columns: 44% 1fr;
+	min-height: 100dvh;
+	background: #fff;
+	padding: 18px;
+}
+
+.art {
+	display: flex;
+	flex-direction: column;
+	position: relative;
+	overflow: hidden;
+	border-radius: 26px;
+	color: white;
+	background: radial-gradient(ellipse at 100% 9%, #9878ff 0, transparent 58%),
+	linear-gradient(145deg, #4321bb 0%, #6743e6 50%, #7955ee 100%);
+	padding: clamp(30px, 4.2vw, 82px);
+	padding-top: clamp(32px, 6vh, 68px);
+	--logo-ink: var(--accent);
+}
+
+.art:after {
+	content: '';
+	flex: 1;
+	margin: 4px calc(-1 * clamp(30px, 4.2vw, 82px)) calc(-1 * clamp(30px, 4.2vw, 82px));
+	min-height: 220px;
+	background: url('../assets/art.svg') center top/cover no-repeat;
+	pointer-events: none;
+}
+
+.art .logo svg {
+	color: white;
+}
+
+.art-copy {
+	margin-top: clamp(44px, 7vh, 110px);
+	position: relative;
+	z-index: 1;
+}
+
+.art h2 {
+	font-size: clamp(36px, min(4.1vw, 6.1vh), 72px);
+	line-height: 1.12;
+	letter-spacing: -0.055em;
+}
+
+.art p {
+	color: #f3eeff;
+	margin-top: 22px;
+	font-size: clamp(16px, 1.35vw, 22px);
+	font-weight: 500;
+	line-height: 1.5;
+}
+
+.stage,
+.loader {
+	display: grid;
+	place-items: center;
+}
+
+.loader {
+	min-height: 100vh;
+}
+
+.stage {
+	padding: 42px 6%;
+}
+
+.panel {
+	width: min(100%, 422px);
+}
+
+.panel.wide {
+	width: min(100%, 572px);
+}
+
+.mobile {
+	display: none;
+}
+
+.back {
+	gap: 8px;
+	font-size: 14px;
+	margin-bottom: 26px;
+	width: fit-content;
+}
+
+.lead {
+	margin: 10px 0 32px;
+}
+
+.between {
+	margin: -10px 0 -4px;
+	gap: 5px;
+}
+
+.between a,
+.between .MuiFormControlLabel-label {
+	font-size: 14px;
+}
+
+.between .MuiFormControlLabel-root {
+	margin-right: 0;
+}
+
+.between .MuiFormControlLabel-label {
+	font-weight: 550;
+}
+
+.between .MuiCheckbox-root:not(.Mui-checked) {
+	color: #a7aabe;
+}
+
+.divider {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin: 29px 0 21px;
+	color: #777b91;
+	font-size: 13px;
+	font-weight: 550;
+}
+
+.divider:before,
+.divider:after {
+	content: '';
+	flex: 1;
+	background: var(--line);
+	height: 1px;
+}
+
+.other .MuiButton-outlined,
+.identity .MuiButton-outlined {
+	color: #282a40;
+	border-color: #d9dae5;
+	background: white;
+}
+
+.other .MuiButton-outlined:hover,
+.identity .MuiButton-outlined:hover {
+	border-color: var(--accent);
+	background: #faf9ff;
+}
+
+.foot {
+	margin-top: 35px;
+	font-size: 14px;
+	text-align: center;
+}
+
+.foot a {
+	margin-left: 3px;
+}

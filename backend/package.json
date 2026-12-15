@@ -1,0 +1,49 @@
+{
+  "name": "ums-backend",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.14"
+  },
+  "dependencies": {
+    "@nestjs/common": "11.2.13",
+    "@nestjs/core": "11.2.13",
+    "@nestjs/jwt": "11.0.2",
+    "@nestjs/platform-express": "11.2.13",
+    "@nestjs/swagger": "11.4.8",
+    "@nestjs/throttler": "6.8.0",
+    "@node-rs/argon2": "2.2.2",
+    "@prisma/adapter-pg": "7.8.0",
+    "@prisma/client": "7.8.0",
+    "@simplewebauthn/server": "13.3.3",
+    "class-transformer": "0.5.1",
+    "class-validator": "0.15.1",
+    "cookie-parser": "1.4.7",
+    "google-auth-library": "10.9.1",
+    "pg": "8.23.1",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "1.4.10",
+    "@types/express": "5.0.6",
+    "@types/node": "24.19.5",
+    "@types/pg": "8.23.1",
+    "@types/supertest": "7.2.1",
+    "eslint": "9.39.5",
+    "prettier": "3.10.3",
+    "prisma": "7.8.0",
+    "supertest": "7.3.2",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.76.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src test",
+    "generate": "node prisma/generate.mjs",
+    "migrate": "node prisma/migrate.mjs",
+    "build": "tsc",
+    "start": "node dist/src/main.js",
+    "test": "npm run build && node --test dist/test/*.test.js"
+  }
+}

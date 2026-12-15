@@ -1,0 +1,153 @@
+header {
+	background: #fff;
+	border-bottom: 1px solid var(--line);
+}
+
+.shell {
+	margin: auto;
+	width: min(100% - 48px, 960px);
+}
+
+.top {
+	height: 80px;
+}
+
+.top .MuiButton-root {
+	color: #585b72;
+	padding: 8px 10px;
+}
+
+.account {
+	padding: 46px 0 64px;
+	display: grid;
+	gap: 22px;
+}
+
+.account .tabs {
+	border-bottom: 1px solid #dedfea;
+	margin: -7px 0 6px;
+}
+
+.tabs .MuiTab-root {
+	text-transform: none;
+	font-weight: 750;
+	font-size: 15px;
+	min-height: 56px;
+	padding: 12px 20px;
+}
+
+.tabs .MuiTabs-indicator {
+	height: 3px;
+	border-radius: 4px 4px 0 0;
+}
+
+.card {
+	background: white;
+	border: 1px solid var(--line);
+	border-radius: 20px;
+	box-shadow: 0 6px 24px #23205204;
+	overflow: hidden;
+}
+
+.banner {
+	height: 116px;
+	background: url('../assets/art.svg') right 42% / 65% auto no-repeat,
+	linear-gradient(115deg, #4928c5, #7952eb 65%, #8763f5);
+}
+
+.card-body {
+	padding: 0 34px 30px;
+}
+
+.identity {
+	gap: 20px;
+	margin-top: -22px;
+}
+
+.identity .MuiAvatar-root {
+	width: 102px;
+	height: 102px;
+	border: 5px solid white;
+	color: #5333c9;
+	font-weight: 800;
+	font-size: 31px;
+	background: #e9e5ff;
+}
+
+.identity div + div,
+.identity button {
+	margin-top: 26px;
+}
+
+.identity div + div,
+.row div {
+	overflow-wrap: anywhere;
+	min-width: 0;
+}
+
+.identity button,
+.row button {
+	margin-left: auto;
+	flex-shrink: 0;
+}
+
+dl {
+	margin-top: 28px;
+	padding-top: 24px;
+	border-top: 1px solid var(--line);
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 26px 18px;
+}
+
+dt {
+	gap: 6px;
+	font-weight: 550;
+	font-size: 14px;
+}
+
+dd {
+	font-weight: 700;
+	margin-top: 5px;
+	overflow-wrap: anywhere;
+}
+
+.row {
+	padding: 26px 34px;
+	gap: 18px;
+}
+
+.row + .row,
+.empty {
+	border-top: 1px solid var(--line);
+}
+
+.row i {
+	display: grid;
+	place-items: center;
+	color: var(--accent);
+	background: #f2efff;
+	width: 50px;
+	height: 50px;
+	border-radius: 15px;
+	flex-shrink: 0;
+}
+
+.row i svg {
+	width: 24px;
+	height: 24px;
+}
+
+.row p,
+.empty {
+	margin-top: 4px;
+	font-size: 14px;
+}
+
+.empty {
+	padding: 24px 34px;
+}
+
+.key {
+	padding-block: 18px;
+}
